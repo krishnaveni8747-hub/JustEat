@@ -4,6 +4,7 @@ import java.io.IOException;
 
 import com.justeat.model.Cart;
 
+import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -11,22 +12,18 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
-/*
- * ==========================================================
- * Servlet Name : CartServlet
- * URL Mapping  : /cart
- * Purpose      : Display Cart Page
- * ==========================================================
- */
-
 @WebServlet("/cart")
 public class CartServlet extends HttpServlet {
 
     private static final long serialVersionUID = 1L;
 
+    public CartServlet() {
+        super();
+    }
+
     @Override
     protected void doGet(HttpServletRequest request,
-            HttpServletResponse response)
+                         HttpServletResponse response)
             throws ServletException, IOException {
 
         HttpSession session = request.getSession();
@@ -34,16 +31,21 @@ public class CartServlet extends HttpServlet {
         Cart cart = (Cart) session.getAttribute("cart");
 
         if (cart == null) {
-
             cart = new Cart();
-
             session.setAttribute("cart", cart);
-
         }
 
-        request.getRequestDispatcher("cart.jsp")
-               .forward(request, response);
+        RequestDispatcher dispatcher =
+                request.getRequestDispatcher("/cart.jsp");
 
+        dispatcher.forward(request, response);
     }
 
+    @Override
+    protected void doPost(HttpServletRequest request,
+                          HttpServletResponse response)
+            throws ServletException, IOException {
+
+        doGet(request, response);
+    }
 }
